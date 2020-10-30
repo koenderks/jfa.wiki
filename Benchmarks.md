@@ -1,0 +1,1 @@
+Do you want to add a benchmark to the `jfa` package? Great!
