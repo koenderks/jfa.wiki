@@ -4,6 +4,6 @@
 
 [Setup](Setup)	
 
-[Benchmarks](Benchmarks)
+[Adding benchmarks](Benchmarks)
 
-[Methods](Methods)	
+[Adding methods](Methods)	
