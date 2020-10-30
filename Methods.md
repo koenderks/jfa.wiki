@@ -8,7 +8,7 @@ So you want to add a new statistical method to jfa? Great, your help on this ope
 - [Step 4: Making a pull request](#step-4-making-a-pull-request)
 
 ## Step 1: Create a new method in `methods.R`
-Navigate to your local clone of the jfa repository. You should see a folder `R` in there. In this folder is a file `helpers.R` that contains most of the existing methods in `jfa`.
+Navigate to your local clone of the jfa repository. You should see a folder `R` in there. In this folder is a file `methods.R` that contains most of the existing methods in `jfa`.
 
 As possible input options for your new method, you have (among others) access to:
 - `confidence`: A numeric value between 0 and 1 specifying the confidence used.
@@ -37,6 +37,18 @@ For example, the function `.rohrbachBound()` calculates Rohrbach's augmented var
 As you can see, the function takes `taints`, `confidence`, `n`, `N`, and `rohrbachDelta` as input arguments, performs some calculations, and then returns a returns a `result` object. It is essential that this `result` object contains at least the three following entries: `confBound` (the upper bound), `mle` (the most likely error), and `precision` (the precision; usually the upper bound minus the most likely error). 
 
 ## Step 2: Add the new method to the `evaluation()` function
+Now you are ready to add your method to `jfa`. Navigate to the file `evaluation.R` and locate the following piece of code: 
+
+````
+# Add new methods here
+#
+# out       <- .functionFromHelpersFile()
+# bound     <- out[["bound"]]
+# mle       <- out[["mle"]]
+# precision <- out[["precision"]]
+```` 
+
+Comment out the code and replace `.functionFromMethodsFile()` with the function that calls your new method. Test your method carefully.
 
 ## Step 3: Creating a unit test for your method
 Each new method requires a benchmark so that it can regularly be tested for inconsistencies and errors. Check out [how to contribute a new benchmark to jfa](https://github.com/koenderks/jfa/wiki/Benchmarks) for a guide on how to add a unit test that checks your method.
