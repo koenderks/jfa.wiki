@@ -1,1 +1,3 @@
-Do you want to add a benchmark to the `jfa` package? Great!
+# How to contribute a new benchmark to jfa
+
+So you want to add a new benchmark, or unit test, to jfa? Great, your help on this open-source project is much appreciated. In this guide, we will go through the process of adding a benchmark to jfa step by step. You will learn how to fork the remote repository, create a local clone of this repository, change the underlying R code, and finally make a pull request to merge your changes. 
