@@ -13,8 +13,8 @@ Navigate to your local clone of the jfa repository. You should see a folder `R` 
 As possible input options for your new method, you have (among others) access to:
 - `confidence`: A numeric value between 0 and 1 specifying the confidence used.
 - `n`: An integer larger than 0 specifying sample size used.
-- `bookValues`: A numeric vector of book values of length `n`.
-- `auditValues`: A numeric vector of audit values of length `n`.
+- `bv`: A numeric vector of book values of length `n`.
+- `av`: A numeric vector of audit values of length `n`.
 - `taints`: A numeric vector of taints of length `n`.
 - `N`: An integer larger than 0 specifying the population size.
 
