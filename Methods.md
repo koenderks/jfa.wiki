@@ -14,11 +14,14 @@ For example, the function `.rohrbachBound()` calculates Rohrbach's augmented var
 ````
 .rohrbachBound <- function(taints, confidence, n, N = NULL, rohrbachDelta){
 	                      if(is.null(N))
-		                 stop("Rohrbach's bound requires that you specify the population size N")
-	                      w <- 1 - taints
-	                      mu <- mean(taints)
-	                      vars <- sum(w^2)/n - (2-(rohrbachDelta/n)) * ((1/2) * ((sum(w^2)/n) - stats::var(w)))
-	                      bound <- mu + stats::qnorm(p = confidence) * sqrt((1-(n/N)) * (vars/n))
+	                           stop("Rohrbach's bound requires that you specify the population size N")
+	                      w 			<- 1 - taints
+	                      mu 			<- mean(taints)
+	                      vars 			<- sum(w^2)/n - (2-(rohrbachDelta/n)) * ((1/2) * ((sum(w^2)/n) - stats::var(w)))
+	                      result 			<- list()
+	                      result[["confBound"]] 	<- mu + stats::qnorm(p = confidence) * sqrt((1-(n/N)) * (vars/n))
+	                      result[["mle"]] 		<- sum(taints) / n
+	                      result[["precision"]] 	<- result[["confBound"]] - result[["mle"]]
 	                      return(bound)
                            }
 ````
