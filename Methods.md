@@ -18,7 +18,8 @@ As possible input options for your new method, you have (among others) access to
 - `taints`: A numeric vector of taints of length `n`.
 - `N`: An integer larger than 0 specifying the population size.
 
-For example, the function `.rohrbachBound()` calculates Rohrbach's augmented variance estimator using the `taints` as input. 
+For example, check out the function `.rohrbachBound()` that calculates Rohrbach's augmented variance estimator.
+
 ````
 .rohrbachBound <- function(taints, confidence, n, N = NULL, rohrbachDelta){
 	                      if(is.null(N))
