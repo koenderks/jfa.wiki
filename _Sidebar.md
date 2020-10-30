@@ -1,6 +1,6 @@
 [Home](Home)	
 
-# Contribution
+## Contribution
 
 [Setup](Setup)	
 
