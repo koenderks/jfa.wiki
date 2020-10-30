@@ -2,8 +2,15 @@
 
 So you want to add a new statistical method to jfa? Great, your help on this open-source project is much appreciated. If you do not have a fork and a clone of the `jfa` repository, please read the Wiki page on [setting up the `jfa` repository](https://github.com/koenderks/jfa/wiki/Setup). In this guide, we will go through the process of adding a benchmark to jfa step by step. You will learn where to change the underlying R code and how to make a pull request to merge your changes.
 
+- [Step 1: Create a new method in `helpers.R`](#step-1-create-a-new-method-in-helpersr)
+- [Step 2: Add the new method to the `evaluation()` function](#step-2-add-the-new-method-to-the-evaluation-function)
 - [Step 3: Creating a unit test for your method](#step-3-creating-a-unit-test-for-your-method)
 - [Step 4: Making a pull request](#step-4-making-a-pull-request)
+
+## Step 1: Create a new method in `helpers.R`
+Navigate to your local clone of the jfa repository. You should see a folder `R` in there. In this folder is a file `helpers.R` that contains most of the existing methods in `jfa`.
+
+## Step 2: Add the new method to the `evaluation()` function
 
 ## Step 3: Creating a unit test for your method
 Each new method requires a benchmark so that it can regularly be tested for inconsistencies and errors. Check out [how to contribute a new benchmark to jfa](https://github.com/koenderks/jfa/wiki/Benchmarks) for a guide on how to add a unit test that checks your method.
