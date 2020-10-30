@@ -1,6 +1,8 @@
-Welcome to the jfa wiki!
+Welcome to the jfa wiki! Here you can find information about the project.
 
-[How to contribute setup the jfa repository](https://github.com/koenderks/jfa/wiki/Setup)
+## Contribution
+
+[How to setup the jfa repository](https://github.com/koenderks/jfa/wiki/Setup)
 
 [How to contribute a benchmark to jfa](https://github.com/koenderks/jfa/wiki/Benchmarks)
 
