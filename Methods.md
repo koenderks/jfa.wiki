@@ -9,4 +9,4 @@ When the new benchmark has passed the test, you may commit and push your changes
 
 ![image](https://user-images.githubusercontent.com/25059399/97697271-10e16680-1aa7-11eb-8c53-683a9b6b07b7.PNG)
 
-Click on **Create pull request** to create the pull request. You are now finished adding the benchmark. Keep an eye on the status and conversation in the pull request to see if any changes are requested by the maintainer.
+Click on **Create pull request** to create the pull request. You are now finished adding the method. Keep an eye on the status and conversation in the pull request to see if any changes are requested by the maintainer.
