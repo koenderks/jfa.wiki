@@ -2,13 +2,21 @@
 
 So you want to add a new statistical method to jfa? Great, your help on this open-source project is much appreciated. If you do not have a fork and a clone of the `jfa` repository, please read the Wiki page on [setting up the `jfa` repository](https://github.com/koenderks/jfa/wiki/Setup). In this guide, we will go through the process of adding a benchmark to jfa step by step. You will learn where to change the underlying R code and how to make a pull request to merge your changes.
 
-- [Step 1: Create a new method in `helpers.R`](#step-1-create-a-new-method-in-helpersr)
+- [Step 1: Create a new method in `methods.R`](#step-1-create-a-new-method-in-methodsr)
 - [Step 2: Add the new method to the `evaluation()` function](#step-2-add-the-new-method-to-the-evaluation-function)
 - [Step 3: Creating a unit test for your method](#step-3-creating-a-unit-test-for-your-method)
 - [Step 4: Making a pull request](#step-4-making-a-pull-request)
 
-## Step 1: Create a new method in `helpers.R`
+## Step 1: Create a new method in `methods.R`
 Navigate to your local clone of the jfa repository. You should see a folder `R` in there. In this folder is a file `helpers.R` that contains most of the existing methods in `jfa`.
+
+As possible input options for your new method, you have (among others) access to:
+- `confidence`: A numeric value between 0 and 1 specifying the confidence used.
+- `n`: An integer larger than 0 specifying sample size used.
+- `bookValues`: A numeric vector of book values of length `n`.
+- `auditValues`: A numeric vector of audit values of length `n`.
+- `taints`: A numeric vector of taints of length `n`.
+- `N`: An integer larger than 0 specifying the population size.
 
 For example, the function `.rohrbachBound()` calculates Rohrbach's augmented variance estimator using the `taints` as input. 
 ````
@@ -22,17 +30,11 @@ For example, the function `.rohrbachBound()` calculates Rohrbach's augmented var
 	                      result[["confBound"]] 	<- mu + stats::qnorm(p = confidence) * sqrt((1-(n/N)) * (vars/n))
 	                      result[["mle"]] 		<- sum(taints) / n
 	                      result[["precision"]] 	<- result[["confBound"]] - result[["mle"]]
-	                      return(bound)
+	                      return(result)
                            }
 ````
 
-As possible input options for your new method, you have (among others) access to:
-- `confidence`: A numeric value between 0 and 1 specifying the confidence used.
-- `n`: An integer larger than 0 specifying sample size used.
-- `bookValues`: A numeric vector of book values of length `n`.
-- `auditValues`: A numeric vector of audit values of length `n`.
-- `taints`: A numeric vector of taints of length `n`.
-- `N`: An integer larger than 0 specifying the population size.
+As you can see, the function takes `taints`, `confidence`, `n`, `N`, and `rohrbachDelta` as input arguments, performs some calculations, and then returns a returns a `result` object. It is essential that this `result` object contains at least the three following entries: `confBound` (the upper bound), `mle` (the most likely error), and `precision` (the precision; usually the upper bound minus the most likely error). 
 
 ## Step 2: Add the new method to the `evaluation()` function
 
