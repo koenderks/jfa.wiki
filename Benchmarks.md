@@ -44,7 +44,7 @@ install.packages("devtools")
 
 You can now run all available unit tests by typing `devtools::test()`. Before you go to the next step, verify that all unit tests pass and show no errors.
 
-## Step 3: Making a rull request
+## Step 3: Making a pull request
 When the new benchmark has passed the test, you may commit and push your changes to your version of the `jfa` repository. Next, you can open a new pull request to merge your changes into the `development` branch of [koenderks/jfa](https://github.com/koenderks/jfa). First, navigate to the [koenderks/jfa](https://github.com/koenderks/jfa) repository on GitHub. There, go to the **Pull request** tab. Click on **New pull request**, select **Compare across forks**, and select the branch that contains your added benchmark. 
 
 ![image](https://user-images.githubusercontent.com/25059399/97697271-10e16680-1aa7-11eb-8c53-683a9b6b07b7.PNG)
