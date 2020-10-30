@@ -10,6 +10,27 @@ So you want to add a new statistical method to jfa? Great, your help on this ope
 ## Step 1: Create a new method in `helpers.R`
 Navigate to your local clone of the jfa repository. You should see a folder `R` in there. In this folder is a file `helpers.R` that contains most of the existing methods in `jfa`.
 
+For example, the function `.rohrbachBound()` calculates Rohrbach's augmented variance estimator using the `taints` as input. 
+````
+.rohrbachBound <- function(taints, confidence, n, N = NULL, rohrbachDelta){
+	                      if(is.null(N))
+		                 stop("Rohrbach's bound requires that you specify the population size N")
+	                      w <- 1 - taints
+	                      mu <- mean(taints)
+	                      vars <- sum(w^2)/n - (2-(rohrbachDelta/n)) * ((1/2) * ((sum(w^2)/n) - stats::var(w)))
+	                      bound <- mu + stats::qnorm(p = confidence) * sqrt((1-(n/N)) * (vars/n))
+	                      return(bound)
+                           }
+````
+
+As possible input options for your new method, you have (among others) access to:
+- `confidence`: A numeric value between 0 and 1 specifying the confidence used.
+- `n`: An integer larger than 0 specifying sample size used.
+- `bookValues`: A numeric vector of book values of length `n`.
+- `auditValues`: A numeric vector of audit values of length `n`.
+- `taints`: A numeric vector of taints of length `n`.
+- `N`: An integer larger than 0 specifying the population size.
+
 ## Step 2: Add the new method to the `evaluation()` function
 
 ## Step 3: Creating a unit test for your method
