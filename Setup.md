@@ -8,7 +8,7 @@ In this guide, we will go through the process of setting up `jfa` on your local 
 - [3. Next steps](#next-steps)
 
 ## 1. Forking the `jfa` repository
-A fork is a copy of a repository. Forking a repository allows you to freely experiment with changes without affecting the original project. In order to make changes to `jfa` codebase, you must fork the `jfa` repository. First, navigate to the [koenderks/jfa](https://github.com/koenderks/jfa) repository on GitHub. Next, in the top-right corner of the page, click **Fork**.
+A fork is a copy of a repository. Forking a repository allows you to freely experiment with changes without affecting the original project. In order to make changes to `jfa` codebase, you must fork the `jfa` repository. First, navigate to the [koenderks/jfa](https://github.com/koenderks/jfa) repository on GitHub. Next, in the top-right corner of the page, click **Fork** and select your profile.
 
 ![image1](https://docs.github.com/assets/images/help/repository/fork_button.jpg)
 
