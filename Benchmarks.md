@@ -1,6 +1,6 @@
 # How to add a new benchmark to jfa
 
-So you want to add a new benchmark, or unit test, to jfa? Great, your help on this open-source project is much appreciated. If you do not have a fork and a clone of the `jfa` repository, please read the Wiki page on [setting up the `jfa` repository](https://github.com/koenderks/jfa/wiki/Setup). In this guide, we will go through the process of adding a benchmark to jfa step by step. You will learn where to change the underlying R code and how to make a pull request to merge your changes.
+So you want to add a new benchmark, or unit test, to jfa? Great, your help on this open-source project is much appreciated. First, if you do not have a fork and a clone of the `jfa` repository, please read the Wiki page on [setting up the `jfa` repository](https://github.com/koenderks/jfa/wiki/Setup). In this guide, we will go through the process of adding a benchmark to jfa step by step. You will learn where to change the underlying R code and how to make a pull request to merge your changes.
 
 - [Step 1: Create a new unit test](#step-1-create-a-new-unit-test) 
 - [Step 2: Checking your unit test](#step-2-checking-your-unit-test) 
