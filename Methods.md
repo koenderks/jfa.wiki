@@ -1,6 +1,6 @@
 # How to add a new method to jfa
 
-So you want to add a new statistical method to `jfa`? Great, your help on this open-source project is much appreciated. First, if you do not have a fork and a clone of the `jfa` repository, please read the Wiki page on [setting up the `jfa` repository](https://github.com/koenderks/jfa/wiki/Setup). In this guide, we will go through the process of adding a new method to `jfa` step by step. You will learn where to change the underlying R code and how to make a pull request to merge your changes.
+So you want to add a new statistical method to `jfa`? Great, your help on this open-source project is much appreciated. First, if you do not have a fork and a clone of the `jfa` repository, please read the Wiki page on [setting up the `jfa` repository](https://github.com/koenderks/jfa/wiki/Setup). In this guide, we will go through the process of adding a new method to `jfa` step by step. You will learn where to change the underlying `R` code and how to make a pull request to merge your changes.
 
 - [Step 1: Create a new method in `methods.R`](#step-1-create-a-new-method-in-methodsr)
 - [Step 2: Add the new method to the `evaluation()` function](#step-2-add-the-new-method-to-the-evaluation-function)
