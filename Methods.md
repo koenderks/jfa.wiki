@@ -11,31 +11,31 @@ So you want to add a new statistical method to `jfa`? Great, your help on this o
 Navigate to your local clone of the jfa repository. You should see a folder `R` in there. In this folder is a file `methods.R` that contains most of the existing methods in `jfa`.
 
 As possible input options for your new method, you have (among others) access to:
-- `confidence`: A numeric value between 0 and 1 specifying the confidence used.
+- `conf.level`: A numeric value between 0 and 1 specifying the confidence level.
 - `n`: An integer larger than 0 specifying sample size used.
-- `bv`: A numeric vector of book values of length `n`.
-- `av`: A numeric vector of audit values of length `n`.
+- `bookvalues`: A numeric vector of book values of length `n`.
+- `bookvalues`: A numeric vector of audit values of length `n`.
 - `taints`: A numeric vector of taints of length `n`.
-- `N`: An integer larger than 0 specifying the population size.
+- `N.units`: An integer larger than 0 specifying the population size.
 
-For example, check out the function `.rohrbachBound()` that calculates Rohrbach's augmented variance estimator.
+For example, check out the function `.rohrbach()` that calculates Rohrbach's augmented variance estimator.
 
 ````
-.rohrbachBound <- function(taints, confidence, n, N = NULL, rohrbachDelta){
-	                      if(is.null(N))
-	                           stop("Rohrbach's bound requires that you specify the population size N")
-	                      w 			<- 1 - taints
-	                      mu 			<- mean(taints)
-	                      vars 			<- sum(w^2)/n - (2-(rohrbachDelta/n)) * ((1/2) * ((sum(w^2)/n) - stats::var(w)))
-	                      result 			<- list()
-	                      result[["confBound"]] 	<- mu + stats::qnorm(p = confidence) * sqrt((1-(n/N)) * (vars/n))
-	                      result[["mle"]] 		<- sum(taints) / n
-	                      result[["precision"]] 	<- result[["confBound"]] - result[["mle"]]
-	                      return(result)
-                           }
+.rohrbach <- function(taints, conf.level, n, N.units = NULL, r.delta) {
+  if (is.null(N.units))
+    stop("'N.units' missing for evaluation")
+  w                     <- 1 - taints
+  mu                    <- mean(taints)
+  vars                  <- sum(w^2) / n - (2 - (r.delta / n)) * ((1 / 2) * ((sum(w^2) / n) - stats::var(w)))
+  result                <- list()
+  result[["ub"]]        <- mu + stats::qnorm(p = conf.level) * sqrt((1 - (n / N.units)) * (vars / n))
+  result[["mle"]]       <- sum(taints) / n
+  result[["precision"]] <- result[["ub"]] - result[["mle"]]
+  return(result)
+}
 ````
 
-As you can see, the function takes `taints`, `confidence`, `n`, `N`, and `rohrbachDelta` as input arguments, performs some calculations, and then returns a returns a `result` object. It is essential that this `result` object contains at least the three following entries: `confBound` (the upper bound), `mle` (the most likely error), and `precision` (the precision; usually the upper bound minus the most likely error). 
+As you can see, the function takes `taints`, `conf.level`, `n`, `N.units`, and `r.delta` as input arguments, performs some calculations, and then returns a returns a `result` object. It is essential that this `result` object contains at least the three following entries: `ub` (the upper bound), `mle` (the most likely error), and `precision` (the precision; usually the upper bound minus the most likely error). 
 
 ## Step 2: Add the new method to the `evaluation()` function
 Now you are ready to add your method to `jfa`. Navigate to the file `evaluation.R` and locate the following piece of code: 
@@ -44,7 +44,7 @@ Now you are ready to add your method to `jfa`. Navigate to the file `evaluation.
 # Add new methods here
 #
 # out       <- .functionFromHelpersFile()
-# bound     <- out[["bound"]]
+# ub        <- out[["ub"]]
 # mle       <- out[["mle"]]
 # precision <- out[["precision"]]
 ```` 
