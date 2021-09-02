@@ -60,7 +60,7 @@ Now you are ready to add your method to `jfa`. Navigate to the file `evaluation.
     precision <- out[["precision"]]
 ```` 
 
-Comment out the code and replace `.functionFromMethodsFile()` with the function that calls your new method. The `evaluation()` function should handle the rest by saving the appropriate results in the following code. Test your method carefully by calling the `evaluation()`, `print.jfaEvaluation()`, and `plot.jfaEvaluation()` functions.
+Comment out the code and replace `NULL` with the function that calls your new method (e.g., `.functionFromMethodsFile()`). The `evaluation()` function should handle the rest by saving the appropriate results in the following code. Test your method carefully by calling the `evaluation()`, `print.jfaEvaluation()`, and `plot.jfaEvaluation()` functions.
 
 ## Step 3: Creating a unit test for your method
 Each new method requires a benchmark so that it can regularly be tested for inconsistencies and errors. Check out [how to contribute a new benchmark to jfa](https://github.com/koenderks/jfa/wiki/Benchmarks) for a guide on how to add a unit test that checks your method.
