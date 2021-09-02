@@ -21,8 +21,8 @@ The `test-comparison-newbenchmark.R` must at least contain a call to `context()`
 context("7. Name of the benchmark")
 
 test_that(desc = "Name of the individual comparison", {
-	jfaRes <- planning(materiality = 0.01, confidence = 0.95, expectedError = 0, likelihood = "poison") # Test a functionality
-	expect_equal(jfaRes[["sampleSize"]], 300)
+	jfaRes <- planning(materiality = 0.01, conf.level = 0.95, expected = 0, likelihood = "poison") # Test a functionality
+	expect_equal(jfaRes[["n"]], 300)
 })
 ````
 
