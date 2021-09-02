@@ -41,12 +41,23 @@ As you can see, the function takes `taints`, `conf.level`, `n`, `N.units`, and `
 Now you are ready to add your method to `jfa`. Navigate to the file `evaluation.R` and locate the following piece of code: 
 
 ````
-# Add new methods here
-#
-# out       <- .functionFromHelpersFile()
-# ub        <- out[["ub"]]
-# mle       <- out[["mle"]]
-# precision <- out[["precision"]]
+    out <- switch(method,
+                  'stringer' = .stringer(t, conf.level, n.obs), # Classical evaluation using the Stringer bound
+                  'stringer.meikle' = .stringer(t, conf.level, n.obs, correction = 'meikle'), # Classical evaluation using the Stringer bound with Meikle's adjustment
+                  'stringer.lta' = .stringer(t, conf.level, n.obs, correction = 'lta'), # Classical evaluation using the Stringer bound with the LTA adjustment
+                  'stringer.pvz' = .stringer(t, conf.level, n.obs, correction = 'pvz'), # Classical evaluation using the Stringer bound with PvZ adjustment
+                  'rohrbach' = .rohrbach(t, conf.level, n.obs, N.units, r.delta), # Classical evaluation using Rohrbachs augmented variance bound
+                  'moment' = .moment(t, conf.level, n.obs, m.type), # Classical evaluation using the Modified Moment bound
+                  'coxsnell' = .coxsnell(t, conf.level, n.obs, cs.a, cs.b, cs.mu, 1 + prior.x, 1 + prior.n - prior.x), # Bayesian evaluation using the Cox and Snell bound
+                  'mpu' = .mpu(t, conf.level, n.obs), # Classical evaluation using the Mean-per-unit estimator
+                  'direct' = .direct(bookvalues, auditvalues, conf.level, N.items, n.obs, N.units), # Classical evaluation using the Direct estimator
+                  'difference' = .difference(bookvalues, auditvalues, conf.level, N.items, n.obs), # Classical evaluation using the Difference estimator
+                  'quotient' = .quotient(bookvalues, auditvalues, conf.level, N.items, n.obs), # Classical evaluation using the Quotient estimator
+                  'regression' = .regression(bookvalues, auditvalues, conf.level, N.items, n.obs, N.units), # Classical evaluation using the Regression estimator
+                  'newmethod' = NULL) # Add new method here
+    mle <- out[["mle"]]
+    ub <- out[["ub"]]
+    precision <- out[["precision"]]
 ```` 
 
 Comment out the code and replace `.functionFromMethodsFile()` with the function that calls your new method. The `evaluation()` function should handle the rest by saving the appropriate results in the following code. Test your method carefully by calling the `evaluation()`, `print.jfaEvaluation()`, and `plot.jfaEvaluation()` functions.
