@@ -37,7 +37,7 @@ Right now, you have a fork of the `jfa` repository, but you don't have the files
 
 To clone the repository using HTTPS, under "Clone with HTTPS", click the notepad icon. To clone the repository using an SSH key, including a certificate issued by your organization's SSH certificate authority, click **Use SSH**, then click the notepad icon. To clone a repository using GitHub CLI, click **Use GitHub CLI**, then click the notepad icon.
 
-![image3](https://docs.github.com/assets/images/help/repository/https-url-clone.png)
+![image3](https://docs.github.com/assets/cb-33207/images/help/repository/https-url-clone-cli.png)
 
 Next, open Git Bash. Change the current working directory to the location where you want the cloned directory. Type `git clone`, and then paste the URL you copied earlier. It will look like this, with your GitHub username instead of `YOUR-USERNAME`:
 
@@ -66,7 +66,7 @@ When you fork the `jfa` project in order to propose changes to the original `jfa
 
 To clone the repository using HTTPS, under "Clone with HTTPS", click the notepad icon. To clone the repository using an SSH key, including a certificate issued by your organization's SSH certificate authority, click **Use SSH**, then click the notepad icon. To clone a repository using GitHub CLI, click **Use GitHub CLI**, then click the notepad icon.
 
-![image5](https://docs.github.com/assets/images/help/repository/https-url-clone.png)
+![image5](https://docs.github.com/assets/cb-33207/images/help/repository/https-url-clone-cli.png)
 
 Next, open Git Bash. Change directories to the location of the fork you cloned in [Step 2: Create a local clone of your fork](#step-2-create-a-local-clone-of-your-fork). Type `git remote -v` and press **Enter**. You'll see the current configured remote repository for your fork.
 
